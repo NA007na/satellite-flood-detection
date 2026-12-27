@@ -1,104 +1,76 @@
-# Satellite Flood Detection with Semantic Communication
+# Priority-based transmission of satellite flood images
 
-A small U-Net finds floodwater in Sentinel-1 radar images. Instead of sending the raw image to the ground, the system sends a compact flood map, most urgent parts first. It is built for a satellite with little time and bandwidth to send data after a disaster.
+When a satellite can't send a whole radar image, which parts should it send first? This project scores every patch of the image, sends the most useful ones first, and protects them better when the link is weak. A U-Net on the ground then maps the water from whatever arrived.
 
-![Sample results](docs/samples.png)
+![Water maps from both methods at 0, 8 and 16 dB](docs/comparison.png)
 
-*Left to right: radar image, reference flood map, model prediction, and the 32-byte coarse map that is sent first. From test events in Pakistan, France and Ireland. In each event, this is the tile with 20–80% water whose IoU is closest to the median of such tiles.*
-
-## Results
-
-### Flood detection
-
-Tested once on 3,400 tiles from 10 flood events that were not used for training or model selection.
-
-| Detector | IoU | Precision | Recall | F1 | Mean IoU per event |
-|---|---|---|---|---|---|
-| **U-Net, filtered training data** | 0.626 | **0.834** | 0.716 | 0.770 | **0.485** |
-| U-Net, all training data | 0.558 | 0.797 | 0.650 | 0.716 | 0.436 |
-| Simple threshold on one radar band | **0.663** | 0.803 | **0.792** | **0.797** | 0.458 |
-
-- **The simple threshold still wins on overall IoU.** The U-Net has higher precision and does better averaged per event, but it misses more water. Improving recall is the main next step.
-- **Cleaning the labels helped more than changing the training.** Some reference maps were made days away from the radar image. Dropping training tiles with a gap of 7 days or more raised test IoU from 0.558 to 0.626.
-- The U-Net has 482,593 parameters and takes 0.65 ms per tile on an NVIDIA RTX 500 Ada laptop GPU.
-
-### Sending the result to the ground
-
-Flood maps were 333 to 986 times smaller than the raw radar tiles across four test scenes. The full version decodes to exactly the model's mask.
-
-The table shows the share of flood alerts that arrived within a 30-second pass, simulated in ns-3 and averaged over four scenes and two orbits.
-
-| Link speed | Packet loss | Priority protocol | Same data, sent in order | Raw image |
-|---|---|---|---|---|
-| 16 kbps | 0% | 100% | 48.8% | 0% |
-| 16 kbps | 20% | 92.3% | 38.8% | 0% |
-| 64 kbps | 10% | 96.4% | 78.7% | 0% |
-| 256 kbps | 20% | 100% | 79.1% | 0% |
-
-At 256 kbps and above with no packet loss, both ways of sending the flood map deliver every alert. All results are in [`outputs/results`](outputs/results).
+*One test image, `Paraguay_1029191`, chosen because its river is easy to see. Each map is the run closest to the average of 20.*
 
 ## How it works
 
-1. **Detect.** The U-Net labels each 128 × 128 radar tile (10 m per pixel) as water or not water.
-2. **Encode.** Each tile becomes three layers: an 8-byte alert, a 32-byte coarse map and a compressed detail layer.
-3. **Prioritise.** The protocol (FAPPT) sends alerts first, picks layers that fit the link, and resends only important packets that were lost.
-4. **Decode.** The ground side rebuilds the best map it can from the layers that arrived.
+1. **Find likely water.** A quick detector on the satellite smooths the radar image and picks a brightness cut-off (Otsu).
+2. **Score the patches.** The image is split into 256 patches. Each gets a score for how much would be lost by sending it blurry, and is sent at one of 6 sharpness levels.
+3. **Send by priority.** The satellite tries different mixes of 16-QAM, QPSK and repeated QPSK, and keeps the one expected to deliver the most value at the current link quality.
+4. **Map the water.** The ground U-Net is trained on images of mixed sharpness, and its map is scored against hand-drawn labels.
 
-## Data
+## Results
 
-The model is trained on [STURM-Flood](https://doi.org/10.5281/zenodo.12748983), which pairs Sentinel-1 tiles with flood maps from Copernicus EMS. The dataset is about 4 GB and is not included.
+IoU on 90 test images, with 10,923 radio symbols per image:
 
-Tiles are split by flood event, so no event appears in both training and testing. Events with overlapping or neighbouring tiles stay in the same split ([`configs/split_v2.json`](configs/split_v2.json)).
+| Link | Priority protocol | Equal share, 16-QAM | Equal share, our protection | JPEG 2000 |
+|---|---|---|---|---|
+| 0 dB | **0.520** | 0.064 | **0.520** | 0.025 |
+| 8 dB | **0.569** | 0.524 | 0.566 | 0.385 |
+| 16 dB | **0.617** | 0.604 | 0.604 | 0.433 |
+| No loss | **0.635** | 0.625 | 0.625 | 0.600 |
 
-## Run it
+"Equal share, 16-QAM" is the base paper's allocation rule, not its neural network. The settings were chosen on validation images only. Every result, with 95% ranges and a separate test on a Bolivian flood never used in training, is in [`results/summary.txt`](results/summary.txt).
 
-You need Python 3.11 or later.
-
-```bash
-git clone https://github.com/NA007na/satellite-flood-detection.git
-cd satellite-flood-detection
-pip install -r requirements.txt
-python -m pytest          # checks the trained model and the encoder, no dataset needed
-```
-
-To reproduce the results, download `Dataset.zip` from Zenodo and extract it so that this file exists: `dataset/external_sturm/extracted/Dataset/Sentinel1_metadata.csv`. Then run:
-
-```bash
-python src/prepare_data.py                      # cache the tiles
-python src/evaluate.py                          # test the included model
-python src/simulate.py --backend python         # simulate the link in Python
-```
-
-To train the model again (this overwrites the included one):
-
-```bash
-python src/train.py --epochs 25 --max-lag 7 --name liteunet_lag7
-```
-
-**ns-3 simulation.** This needs ns-3.45 on a Linux machine reachable over SSH. Set `FAPPT_NS3_USER` and `FAPPT_NS3_DIR`, then run `python src/ns3_bridge.py setup` and `python src/simulate.py --backend ns3`.
-
-**Dashboard.** `dashboard/app.py` is a Streamlit app. It reads saved prediction files that are too large to include here, so it won't run from a fresh clone.
+- **On a weak link, protection makes the difference.** At 8 dB and below, equal share with the same protection does about as well.
+- **On a clean link, priority saves bandwidth.** It scores 0.635 with 10,923 symbols. Equal share needs twice as many to reach 0.634.
+- **The scores find shorelines.** The top quarter of patches holds 62% of the true shoreline. Random patches would hold 25%.
 
 ## Limits
 
-- Link speeds, delays and packet loss are assumptions, not measurements from a real satellite. Loss is random, with no bursts or fading.
-- In the worst session (16 kbps, 20% loss), only 38% of alerts arrived, because one packet was lost on every attempt.
-- Each model was trained once with one random seed, so small differences may be noise.
-- The model was not run on satellite hardware.
+- The link is simulated. Packet loss comes from simulating an LDPC code, not from radio hardware.
+- Scoring by plain image texture works equally well. Texture makes up about 84% of the importance score, so any extra value from the water part is unproven.
+- Pixel accuracy on full images is 95.1%, but calling everything land already gives 87.7%. IoU is the fairer measure.
+- The labels mark all surface water, including permanent rivers and lakes.
+- The U-Net saw fewer JPEG 2000 images in training, which may lower the JPEG 2000 results.
 
-## Project layout
+## Run it
 
 ```
-src/         data preparation, model, training, evaluation, encoder, protocol, simulation
-configs/     train, validation and test split
-ns3/         ns-3 satellite link program
-dashboard/   Streamlit dashboard
-outputs/     trained model and measured results
-tests/       checks that need no dataset
+pip install -r requirements.txt
+python download_data.py
+python -m demo.pipeline
 ```
+
+The download is about 160 MB. The last command opens a dashboard that shows each step on a real test image.
+
+To run the tests, or a short version of the experiment:
+
+```
+python -m pytest -q
+python -m part4_compare.experiment --quick
+```
+
+Tests that need the images are skipped until you download them.
+
+## Code
+
+| Folder | What it does |
+|---|---|
+| `part1_find_water` | Water detector, ground U-Net and its training script |
+| `part2_priority` | Patch scores and the 6-level image codec |
+| `part3_protocol` | Packets, protection and the fading channel |
+| `part4_compare` | The experiment, JPEG 2000 baseline and summary |
+| `demo` | The dashboard |
+| `model` | Trained U-Net (ONNX), and packet loss tables with the C program behind them |
 
 ## Credits
 
-M.Tech minor project by Nishanth Anand at RV College of Engineering, guided by Dr. Shanta Rangaswamy.
+- Data: [Sen1Floods11](https://github.com/cloudtostreet/Sen1Floods11), Bonafilia et al., CVPR Workshops 2020.
+- Base paper: Liu, Chen and Chen, *Semantic Communication for Intelligent Transmission and Recognition of High-Resolution Satellite Images in Satellite-to-Ground Systems*, Entropy 28(7), 803, 2026.
 
-Dataset: Notarangelo, N. M., Wirion, C., & van Winsen, F. (2025). STURM-Flood: A curated dataset for deep learning-based flood extent mapping leveraging Sentinel-1 and Sentinel-2 imagery. *Big Earth Data*. https://doi.org/10.1080/20964471.2025.2458714. Published on Zenodo under CC BY 4.0. The sample image is adapted from it and contains modified Copernicus Sentinel data.
+M.Tech minor project by Nishanth Anand, RV College of Engineering.

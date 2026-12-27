@@ -1,6 +1,7 @@
 numpy
-torch
-pandas
-streamlit
-plotly
+scipy
+matplotlib
+pillow
+rasterio
+onnxruntime
 pytest

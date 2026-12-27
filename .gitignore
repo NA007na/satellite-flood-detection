@@ -1,8 +1,6 @@
 __pycache__/
 .pytest_cache/
 .venv/
-dataset/
-outputs/cache/*
-!outputs/cache/norm.json
-outputs/ns3_io/
-*.npy
+data/
+results/quick_*
+results/summary.json
