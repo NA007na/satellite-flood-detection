@@ -1,0 +1,114 @@
+{
+  "EMSR629": {
+    "tiles": 1089,
+    "flooded_tiles": 1086,
+    "raw_bytes": 142737408,
+    "layer_bytes": {
+      "L0": 8712,
+      "L1": 34848,
+      "L2": 385725
+    },
+    "semantic_bytes": 429285,
+    "compression_ratio": 332.5003389356721,
+    "encode_ms_per_tile": 0.18430960298788668,
+    "levels": {
+      "L0": {
+        "iou_vs_onboard": 0.0,
+        "iou_vs_gt": 0.0
+      },
+      "L0+L1": {
+        "iou_vs_onboard": 0.8699229799924614,
+        "iou_vs_gt": 0.6613617673377118
+      },
+      "L0+L1+L2": {
+        "iou_vs_onboard": 0.9999999999999998,
+        "iou_vs_gt": 0.6732742712589641
+      }
+    },
+    "onboard_iou_vs_gt": 0.6732742712589641
+  },
+  "EMSR265": {
+    "tiles": 929,
+    "flooded_tiles": 742,
+    "raw_bytes": 121765888,
+    "layer_bytes": {
+      "L0": 7432,
+      "L1": 29728,
+      "L2": 142241
+    },
+    "semantic_bytes": 179401,
+    "compression_ratio": 678.7358375928785,
+    "encode_ms_per_tile": 0.13142843420975175,
+    "levels": {
+      "L0": {
+        "iou_vs_onboard": 0.0,
+        "iou_vs_gt": 0.0
+      },
+      "L0+L1": {
+        "iou_vs_onboard": 0.8691316238522807,
+        "iou_vs_gt": 0.5017026529065235
+      },
+      "L0+L1+L2": {
+        "iou_vs_onboard": 0.9999999999999997,
+        "iou_vs_gt": 0.5144543391442086
+      }
+    },
+    "onboard_iou_vs_gt": 0.5144543391442086
+  },
+  "EMSR502": {
+    "tiles": 544,
+    "flooded_tiles": 320,
+    "raw_bytes": 71303168,
+    "layer_bytes": {
+      "L0": 4352,
+      "L1": 17408,
+      "L2": 50564
+    },
+    "semantic_bytes": 72324,
+    "compression_ratio": 985.8852939549804,
+    "encode_ms_per_tile": 0.1264394206159255,
+    "levels": {
+      "L0": {
+        "iou_vs_onboard": 0.0,
+        "iou_vs_gt": 0.0
+      },
+      "L0+L1": {
+        "iou_vs_onboard": 0.8599348534201945,
+        "iou_vs_gt": 0.6937510544252112
+      },
+      "L0+L1+L2": {
+        "iou_vs_onboard": 0.9999999999999989,
+        "iou_vs_gt": 0.7265415249686767
+      }
+    },
+    "onboard_iou_vs_gt": 0.7265415249686767
+  },
+  "EMSR324": {
+    "tiles": 227,
+    "flooded_tiles": 147,
+    "raw_bytes": 29753344,
+    "layer_bytes": {
+      "L0": 1816,
+      "L1": 7264,
+      "L2": 31544
+    },
+    "semantic_bytes": 40624,
+    "compression_ratio": 732.4080346593147,
+    "encode_ms_per_tile": 0.11342632612993013,
+    "levels": {
+      "L0": {
+        "iou_vs_onboard": 0.0,
+        "iou_vs_gt": 0.0
+      },
+      "L0+L1": {
+        "iou_vs_onboard": 0.8117536230699423,
+        "iou_vs_gt": 0.4406999377141069
+      },
+      "L0+L1+L2": {
+        "iou_vs_onboard": 0.9999999999999978,
+        "iou_vs_gt": 0.48088639445713344
+      }
+    },
+    "onboard_iou_vs_gt": 0.48088639445713344
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "detector": "liteunet_lag7",
+  "checkpoint": "outputs\\models\\liteunet_lag7.pt",
+  "checkpoint_sha256": "b7d141716f4e1d66d7fbe7e6ab70f2081b2ca0ad24af8328a80fa991c33ee226",
+  "params": 482593,
+  "decision_threshold_prob": 0.5,
+  "normalisation": "outputs/cache/norm.json (train 0.5/99.5 pct clip + z-score; no dB)",
+  "training": "split v2 train, tiles with |floodmap-SAR gap| < 7 d (11,968 tiles), 25 epochs, seed 42, best val epoch 10",
+  "selection": {
+    "rule": "highest full-val IoU at p=0.5",
+    "selected": "liteunet_lag7",
+    "val_iou": {
+      "threshold_band1": 0.7103627578868356,
+      "liteunet": 0.6950204706616756,
+      "liteunet_jit": 0.6921412059055821,
+      "liteunet_lag7": 0.7371583083437561
+    }
+  },
+  "test_one_time_evaluation": {
+    "source": "outputs/results/test_eval_lag7/test_eval.json",
+    "overall": {
+      "threshold": {
+        "iou": 0.6631090892069414,
+        "f1": 0.7974330644869341,
+        "precision": 0.8027897066220773,
+        "recall": 0.7921474342761153,
+        "accuracy": 0.8814596737132353
+      },
+      "liteunet": {
+        "iou": 0.5580920719614183,
+        "f1": 0.716378809210352,
+        "precision": 0.7972761218561728,
+        "recall": 0.6503860138145127,
+        "accuracy": 0.8483114085477941
+      },
+      "liteunet_lag7": {
+        "iou": 0.626491155990693,
+        "f1": 0.7703591295642059,
+        "precision": 0.8339538288824049,
+        "recall": 0.7157762798329249,
+        "accuracy": 0.8743047018612132
+      }
+    },
+    "macro_event_iou": {
+      "threshold": 0.4584208062165344,
+      "liteunet": 0.4359280829247673,
+      "liteunet_lag7": 0.4851250749021904
+    },
+    "ms_per_tile": 0.6462469411765008
+  },
+  "test_probabilities": {
+    "file": "outputs\\results\\test_eval_lag7\\test_prob_liteunet_lag7.npy",
+    "sha256": "57876ce412ae8c2a5b04e787ba876646c62664bdba12b18e5281d37889d41516",
+    "shape": [
+      3400,
+      128,
+      128
+    ],
+    "note": "produced during the one-time test evaluation; reused, never recomputed"
+  }
+}
