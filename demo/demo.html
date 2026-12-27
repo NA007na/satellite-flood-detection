@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Flood image link demo</title>
+<style>
+:root{--ink:#14283a;--soft:#51636f;--ground:#e6ecee;--panel:#f8fafa;--line:#b9c6cb;--water:#1a62a3;--amber:#e0961e;--miss:#be263e;--x2:#123f5c;--q:#3f86b5;--f:#9fc3d6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);font:16px/1.4 Bahnschrift,"DIN Alternate","Segoe UI",system-ui,sans-serif}
+header{background:var(--ink);color:#fff;padding:14px 24px;display:flex;gap:24px;align-items:baseline;flex-wrap:wrap}
+h1{font-size:23px;font-weight:600;margin:0}header p{margin:0;color:#c3d3db}
+.controls{display:grid;grid-template-columns:1.25fr 1.9fr 1fr 1.6fr auto;gap:22px;padding:14px 24px;background:var(--panel);border-bottom:1px solid var(--line);align-items:end}
+label,.lab{display:block;font-size:15px;color:var(--soft);margin-bottom:4px}label b{color:var(--ink);font-weight:600}
+select,button{font:inherit;padding:8px 10px;border:1px solid #7c919c;border-radius:4px;background:#fff;color:var(--ink);width:100%}
+button{cursor:pointer;width:auto;white-space:nowrap}button.main{background:var(--water);border-color:var(--water);color:#fff}
+button:disabled{opacity:.55;cursor:default}
+input[type=range]{width:100%;accent-color:var(--water);margin:8px 0}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+main{display:grid;grid-template-columns:158px 1fr;gap:14px 30px;padding:14px 24px 10px}
+h2{font-size:19px;font-weight:600;margin:0 0 2px}
+aside figure{margin:0 0 8px}figure{margin:0}img{display:block;width:100%;aspect-ratio:1;background:#cfd9dd;image-rendering:auto}
+img.px{image-rendering:pixelated}figcaption{font-size:14px;color:var(--soft);margin-top:4px}
+.row{display:grid;grid-template-columns:minmax(230px,1fr) repeat(3,minmax(0,225px));gap:16px;padding-bottom:12px}
+.row+.row{border-top:2px solid var(--line);padding-top:14px}
+.score{font-size:54px;line-height:1;font-weight:600;margin:10px 0 2px}.row.ours .score{color:var(--water)}
+.sub{color:var(--soft);font-size:15px;margin:0 0 10px}
+.strip{display:flex;flex-wrap:wrap;gap:2px;margin:6px 0;max-height:92px;overflow:hidden}
+.strip i{width:9px;height:18px;background:var(--f)}.strip .b{background:var(--x2)}.strip .q{background:var(--q)}
+.strip .lost{background:linear-gradient(135deg,transparent 42%,var(--miss) 42% 58%,transparent 58%),#f3dadd}
+.key{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;color:var(--soft)}.key span::before{content:"";display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+#avg{font-size:17px;margin:0;min-height:26px}#err{color:var(--miss)}
+.foot{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 40px;justify-content:space-between;border-top:1px solid var(--line);padding-top:10px}
+@media(max-width:1050px){.controls{grid-template-columns:1fr 1fr}main{grid-template-columns:1fr}aside{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.row{grid-template-columns:repeat(3,1fr)}.row>div:first-child{grid-column:1/-1}}
+@media(max-width:560px){.controls{grid-template-columns:1fr}}
+</style></head><body>
+<header><h1>Sending flood images over a weak satellite link</h1><p>Both methods get the same radio budget. Which one still finds the water?</p></header>
+<section class="controls">
+<div><label for="scene">Flood image</label><select id="scene"></select></div>
+<div><label for="budget">Radio budget: <b id="bt"></b></label><input id="budget" type="range" min="0" max="4" value="2"></div>
+<div><label for="snr">Link quality: <b id="st"></b></label><input id="snr" type="range" min="0" max="11" value="3"></div>
+<div><label for="rival">Compare with</label><select id="rival">
+<option value="equal_16qam">Base paper's rule: equal share</option><option value="equal">Equal share, with our protection</option><option value="priority_16qam">Our priority, without protection</option><option value="random">Random patches</option><option value="texture">Priority by texture, not floods</option><option value="jpeg">Whole image as JPEG 2000</option></select></div>
+<div style="display:flex;gap:8px"><button id="again" class="main">Send again</button><button id="many">Send 20 times</button></div>
+</section>
+<main><aside>
+<figure><img id="radar" alt="Radar image taken by the satellite"><figcaption>What the satellite sees</figcaption></figure>
+<figure><img id="heat" class="px" alt="Importance of every patch"><figcaption>Priority, yellow first</figcaption></figure>
+<figure><img id="truth" class="px" alt="True water map"><figcaption>True water map</figcaption></figure></aside>
+<div>
+<div class="row ours" id="A"><div><h2>Our priority protocol</h2><div class="score">…</div><p class="sub"></p><div class="strip"></div><p class="sub pk"></p></div>
+<figure><img class="im" alt="Image received"><figcaption>Image the ground received</figcaption></figure><figure><img class="lv px" alt="Sharpness of each patch"><figcaption>Sharpness that arrived</figcaption></figure><figure><img class="mp px" alt="Water found"><figcaption>Water the ground found</figcaption></figure></div>
+<div class="row" id="B"><div><h2 id="bn"></h2><div class="score">…</div><p class="sub"></p><div class="strip"></div><p class="sub pk"></p></div>
+<figure><img class="im" alt="Image received"><figcaption>Image the ground received</figcaption></figure><figure><img class="lv px" alt="Sharpness of each patch"><figcaption>Sharpness that arrived</figcaption></figure><figure><img class="mp px" alt="Water found"><figcaption>Water the ground found</figcaption></figure></div>
+</div>
+<div class="foot"><p id="avg" role="status"></p><p id="err" role="alert" hidden></p>
+<div class="key"><span style="--c:var(--water)">Correct water</span><span style="--c:var(--amber)">False alarm</span><span style="--c:var(--miss)">Missed water</span><span style="--c:var(--x2)">Packet sent twice (QPSK)</span><span style="--c:var(--q)">Sturdy packet (QPSK)</span><span style="--c:var(--f)">Fast packet (16-QAM)</span></div></div>
+</main>
+<script>
+const $=s=>document.querySelector(s),B=[3641,5461,10923,21845,43691],S=[0,2,4,6,8,10,12,14,16,18,20,"perfect"];
+let seed=1,job=0;
+const get=async u=>{const r=await fetch(u),d=await r.json();if(!r.ok)throw Error(d.error||"The demo program returned an error.");return d};
+const url=(m,s)=>`/api/run?name=${encodeURIComponent($("#scene").value)}&method=${m}&budget=${B[$("#budget").value]}&snr=${S[$("#snr").value]}&seed=${s}`;
+function labels(){const b=B[$("#budget").value],s=S[$("#snr").value];
+ $("#bt").textContent=`${b.toLocaleString("en-IN")} symbols (1 per ${Math.round(524288/b)} values)`;
+ $("#st").textContent=s==="perfect"?"perfect, nothing lost":`${s} dB`;$("#bn").textContent=$("#rival").selectedOptions[0].text}
+function show(id,d){const r=$(id),f=v=>v==null?"n/a":v.toFixed(2);
+ r.querySelector(".score").textContent=f(d.iou);
+ r.querySelector(".sub").textContent=`IoU with the true water map. Pixel accuracy ${d.accuracy==null?"n/a":(d.accuracy*100).toFixed(1)+"%"}.`;
+ r.querySelector(".im").src=d.image;r.querySelector(".mp").src=d.map;
+ const lv=r.querySelector(".lv");lv.parentNode.style.visibility=d.levels?"":"hidden";if(d.levels)lv.src=d.levels;
+ let h="",n=0,l=0;for(const[m,ok]of d.flow){n++;l+=!ok;h+=`<i class="${ok?(m=="QPSK x2"?"b":m=="QPSK"?"q":""):"lost"}"></i>`}
+ r.querySelector(".strip").innerHTML=h;r.querySelector(".pk").textContent=n?`${n} packets, ${l} lost. ${d.used.toLocaleString("en-IN")} symbols used.`:`${d.used.toLocaleString("en-IN")} symbols used.`}
+const fail=e=>{$("#err").hidden=false;$("#err").textContent=e.message.includes("fetch")?"The demo program has stopped. Run python -m demo.app again.":e.message};
+async function send(){const j=++job;labels();$("#avg").textContent="";$("#err").hidden=true;
+ try{const[a,b]=await Promise.all([get(url("priority",seed)),get(url($("#rival").value,seed))]);if(j==job){show("#A",a);show("#B",b)}}catch(e){fail(e)}}
+async function scene(){try{const d=await get("/api/scene?name="+encodeURIComponent($("#scene").value));$("#radar").src=d.radar;$("#heat").src=d.heat;$("#truth").src=d.truth}catch(e){fail(e)}send()}
+async function many(){const j=++job;let a=0,b=0,w=0,n=0;$("#many").disabled=true;const rival=$("#rival").selectedOptions[0].text;
+ try{for(let s=100;s<120&&j==job;s++){const[x,y]=await Promise.all([get(url("priority",s)),get(url($("#rival").value,s))]);if(j!=job)break;
+  if(x.iou==null){$("#avg").textContent="This image has no water to score.";break}
+  show("#A",x);show("#B",y);a+=x.iou;b+=y.iou;w+=x.iou>y.iou;n++;
+  $("#avg").textContent=`Average of ${n} sends: ours ${(a/n).toFixed(3)}, other ${(b/n).toFixed(3)}. Ours was better ${w} times.`}}catch(e){fail(e)}
+ $("#many").disabled=false}
+$("#scene").onchange=scene;$("#rival").onchange=send;for(const i of["budget","snr"]){$("#"+i).oninput=labels;$("#"+i).onchange=send}
+$("#again").onclick=()=>{seed++;send()};$("#many").onclick=many;
+get("/api/scenes").then(l=>{$("#scene").innerHTML=l.map(([n,w])=>`<option value="${n}">${n.replace("_"," ")}, ${w}% water</option>`).join("");const d=l.find(x=>x[0]=="Paraguay_1029191")||l.find(x=>x[1]>=10);if(d)$("#scene").value=d[0];scene()}).catch(fail);labels();
+</script></body></html>
