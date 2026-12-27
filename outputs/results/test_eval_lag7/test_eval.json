@@ -1,0 +1,134 @@
+{
+  "checks": {
+    "split_file_sha256_matches_backup": true,
+    "norm_json_sha256_matches_backup": true,
+    "test_events_match_split": true,
+    "test_tiles": 3400,
+    "cached_test_images_equal_source_tiffs": true,
+    "cached_test_masks_equal_source_tiffs": true,
+    "threshold_from_val": 0.23,
+    "original_model_probs_identical_to_stored": true,
+    "original_model_probs_max_abs_diff": 0,
+    "original_model_reproduces_stored_test_iou": true,
+    "threshold_reproduces_stored_test_iou": true,
+    "gpu": "NVIDIA RTX 500 Ada Generation Laptop GPU"
+  },
+  "models": {
+    "liteunet": {
+      "params": 482593,
+      "best_epoch": 12,
+      "val_iou": 0.6950219123019359,
+      "inference_s_3400_tiles": 2.1850097000005917,
+      "ms_per_tile": 0.64264991176488,
+      "checkpoint_sha256": "0a58af0a73f897d2671f867ff1361adc41c90d8eacb36c45a4d7a493df6de1e3"
+    },
+    "liteunet_lag7": {
+      "params": 482593,
+      "best_epoch": 10,
+      "val_iou": 0.73715806477356,
+      "inference_s_3400_tiles": 2.1972396000001027,
+      "ms_per_tile": 0.6462469411765008,
+      "checkpoint_sha256": "b7d141716f4e1d66d7fbe7e6ab70f2081b2ca0ad24af8328a80fa991c33ee226"
+    },
+    "threshold": {
+      "params": 0,
+      "ms_per_tile": 0.04734347058836326,
+      "threshold": 0.23
+    }
+  },
+  "overall": {
+    "threshold": {
+      "iou": 0.6631090892069414,
+      "f1": 0.7974330644869341,
+      "precision": 0.8027897066220773,
+      "recall": 0.7921474342761153,
+      "accuracy": 0.8814596737132353
+    },
+    "liteunet": {
+      "iou": 0.5580920719614183,
+      "f1": 0.716378809210352,
+      "precision": 0.7972761218561728,
+      "recall": 0.6503860138145127,
+      "accuracy": 0.8483114085477941
+    },
+    "liteunet_lag7": {
+      "iou": 0.626491155990693,
+      "f1": 0.7703591295642059,
+      "precision": 0.8339538288824049,
+      "recall": 0.7157762798329249,
+      "accuracy": 0.8743047018612132
+    }
+  },
+  "macro_event_iou": {
+    "threshold": 0.4584208062165344,
+    "liteunet": 0.4359280829247673,
+    "liteunet_lag7": 0.4851250749021904
+  },
+  "lag_groups": {
+    "gap_lt_7d": {
+      "tiles": 2775,
+      "events": [
+        "EMSR265",
+        "EMSR283",
+        "EMSR324",
+        "EMSR411",
+        "EMSR421",
+        "EMSR467",
+        "EMSR496",
+        "EMSR502",
+        "EMSR550",
+        "EMSR629"
+      ],
+      "water_share": 0.30881829339104727,
+      "threshold": {
+        "iou": 0.6751503878666841,
+        "f1": 0.8060773436681066,
+        "precision": 0.8236759986135616,
+        "recall": 0.7892149834811295,
+        "accuracy": 0.8827318236204955
+      },
+      "liteunet": {
+        "iou": 0.5562949408530099,
+        "f1": 0.7148965480358171,
+        "precision": 0.823579101016484,
+        "recall": 0.6315543008141598,
+        "accuracy": 0.8444381906320383
+      },
+      "liteunet_lag7": {
+        "iou": 0.6395720917513189,
+        "f1": 0.7801695266259798,
+        "precision": 0.8653451134597008,
+        "recall": 0.7102590065715809,
+        "accuracy": 0.8763914036106419
+      }
+    },
+    "gap_ge_7d": {
+      "tiles": 625,
+      "events": [
+        "EMSR265"
+      ],
+      "water_share": 0.23118681640625,
+      "threshold": {
+        "iou": 0.6011201452374693,
+        "f1": 0.7508745007391514,
+        "precision": 0.7001374726872127,
+        "recall": 0.809539599713266,
+        "accuracy": 0.8758113281249998
+      },
+      "liteunet": {
+        "iou": 0.567096732619892,
+        "f1": 0.7237545971792423,
+        "precision": 0.689103009727873,
+        "recall": 0.7620756177891507,
+        "accuracy": 0.8655084960937498
+      },
+      "liteunet_lag7": {
+        "iou": 0.5618220811083483,
+        "f1": 0.7194444072909808,
+        "precision": 0.6925612902872783,
+        "recall": 0.7484988508262178,
+        "accuracy": 0.8650397460937499
+      }
+    }
+  }
+}
