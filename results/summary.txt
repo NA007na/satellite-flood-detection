@@ -1,0 +1,120 @@
+perfect test    priority          3641        IoU 0.597 [0.454, 0.706]  gain +0.011 [+0.006, +0.018]  accuracy 0.943
+perfect bolivia priority          3641        IoU 0.620 [0.421, 0.731]  gain +0.021 [+0.013, +0.035]  accuracy 0.935
+perfect test    texture           3641        IoU 0.597 [0.453, 0.706]  gain +0.012 [+0.006, +0.019]  accuracy 0.943
+perfect bolivia texture           3641        IoU 0.620 [0.420, 0.736]  gain +0.022 [+0.016, +0.032]  accuracy 0.935
+perfect test    equal             3641        IoU 0.585 [0.441, 0.696]  gain +0.000 [+0.000, +0.000]  accuracy 0.942
+perfect bolivia equal             3641        IoU 0.598 [0.399, 0.714]  gain +0.000 [+0.000, +0.000]  accuracy 0.932
+perfect test    random            3641        IoU 0.568 [0.420, 0.681]  gain -0.017 [-0.027, -0.011]  accuracy 0.939
+perfect bolivia random            3641        IoU 0.570 [0.358, 0.684]  gain -0.028 [-0.064, -0.012]  accuracy 0.927
+perfect test    jpeg              3641        IoU 0.524 [0.392, 0.626]  gain -0.062 [-0.112, -0.012]  accuracy 0.939
+perfect bolivia jpeg              3641        IoU 0.140 [0.075, 0.287]  gain -0.459 [-0.591, -0.205]  accuracy 0.860
+perfect test    priority          5461        IoU 0.614 [0.474, 0.720]  gain +0.014 [+0.007, +0.023]  accuracy 0.946
+perfect bolivia priority          5461        IoU 0.638 [0.436, 0.757]  gain +0.032 [+0.021, +0.044]  accuracy 0.938
+perfect test    texture           5461        IoU 0.614 [0.475, 0.719]  gain +0.014 [+0.007, +0.024]  accuracy 0.946
+perfect bolivia texture           5461        IoU 0.635 [0.435, 0.752]  gain +0.029 [+0.019, +0.041]  accuracy 0.937
+perfect test    equal             5461        IoU 0.600 [0.457, 0.708]  gain +0.000 [+0.000, +0.000]  accuracy 0.944
+perfect bolivia equal             5461        IoU 0.606 [0.405, 0.725]  gain +0.000 [+0.000, +0.000]  accuracy 0.933
+perfect test    random            5461        IoU 0.583 [0.436, 0.692]  gain -0.017 [-0.025, -0.012]  accuracy 0.941
+perfect bolivia random            5461        IoU 0.583 [0.375, 0.696]  gain -0.023 [-0.052, -0.007]  accuracy 0.929
+perfect test    jpeg              5461        IoU 0.561 [0.417, 0.668]  gain -0.039 [-0.069, -0.003]  accuracy 0.943
+perfect bolivia jpeg              5461        IoU 0.180 [0.108, 0.339]  gain -0.426 [-0.554, -0.167]  accuracy 0.866
+perfect test    priority         10923        IoU 0.635 [0.499, 0.737]  gain +0.009 [+0.004, +0.015]  accuracy 0.948
+perfect bolivia priority         10923        IoU 0.644 [0.446, 0.769]  gain +0.015 [+0.005, +0.022]  accuracy 0.939
+perfect test    texture          10923        IoU 0.634 [0.497, 0.736]  gain +0.008 [+0.003, +0.014]  accuracy 0.948
+perfect bolivia texture          10923        IoU 0.642 [0.447, 0.764]  gain +0.014 [+0.003, +0.022]  accuracy 0.938
+perfect test    equal            10923        IoU 0.625 [0.489, 0.727]  gain +0.000 [+0.000, +0.000]  accuracy 0.947
+perfect bolivia equal            10923        IoU 0.629 [0.430, 0.753]  gain +0.000 [+0.000, +0.000]  accuracy 0.937
+perfect test    random           10923        IoU 0.608 [0.466, 0.712]  gain -0.018 [-0.028, -0.010]  accuracy 0.945
+perfect bolivia random           10923        IoU 0.606 [0.400, 0.728]  gain -0.023 [-0.051, -0.011]  accuracy 0.932
+perfect test    jpeg             10923        IoU 0.600 [0.455, 0.710]  gain -0.026 [-0.051, +0.004]  accuracy 0.947
+perfect bolivia jpeg             10923        IoU 0.247 [0.156, 0.383]  gain -0.381 [-0.494, -0.168]  accuracy 0.876
+perfect test    priority         21845        IoU 0.644 [0.512, 0.740]  gain +0.010 [+0.004, +0.017]  accuracy 0.949
+perfect bolivia priority         21845        IoU 0.650 [0.452, 0.774]  gain +0.010 [+0.000, +0.018]  accuracy 0.939
+perfect test    texture          21845        IoU 0.644 [0.512, 0.740]  gain +0.010 [+0.004, +0.017]  accuracy 0.949
+perfect bolivia texture          21845        IoU 0.649 [0.452, 0.773]  gain +0.009 [-0.000, +0.017]  accuracy 0.939
+perfect test    equal            21845        IoU 0.634 [0.499, 0.734]  gain +0.000 [+0.000, +0.000]  accuracy 0.948
+perfect bolivia equal            21845        IoU 0.640 [0.441, 0.767]  gain +0.000 [+0.000, +0.000]  accuracy 0.938
+perfect test    random           21845        IoU 0.628 [0.493, 0.727]  gain -0.006 [-0.011, -0.002]  accuracy 0.947
+perfect bolivia random           21845        IoU 0.626 [0.426, 0.751]  gain -0.013 [-0.032, -0.002]  accuracy 0.936
+perfect test    jpeg             21845        IoU 0.626 [0.481, 0.732]  gain -0.008 [-0.030, +0.017]  accuracy 0.950
+perfect bolivia jpeg             21845        IoU 0.325 [0.204, 0.443]  gain -0.314 [-0.401, -0.146]  accuracy 0.888
+perfect test    priority         43691        IoU 0.646 [0.515, 0.741]  gain +0.002 [+0.001, +0.003]  accuracy 0.949
+perfect bolivia priority         43691        IoU 0.650 [0.452, 0.772]  gain -0.002 [-0.007, +0.002]  accuracy 0.939
+perfect test    texture          43691        IoU 0.646 [0.515, 0.741]  gain +0.002 [+0.001, +0.003]  accuracy 0.949
+perfect bolivia texture          43691        IoU 0.649 [0.451, 0.772]  gain -0.002 [-0.007, +0.001]  accuracy 0.939
+perfect test    equal            43691        IoU 0.644 [0.513, 0.740]  gain +0.000 [+0.000, +0.000]  accuracy 0.949
+perfect bolivia equal            43691        IoU 0.652 [0.453, 0.775]  gain +0.000 [+0.000, +0.000]  accuracy 0.940
+perfect test    random           43691        IoU 0.642 [0.510, 0.738]  gain -0.002 [-0.005, -0.001]  accuracy 0.949
+perfect bolivia random           43691        IoU 0.642 [0.439, 0.767]  gain -0.010 [-0.031, -0.001]  accuracy 0.938
+perfect test    jpeg             43691        IoU 0.640 [0.497, 0.743]  gain -0.005 [-0.026, +0.017]  accuracy 0.951
+perfect bolivia jpeg             43691        IoU 0.465 [0.318, 0.562]  gain -0.187 [-0.243, -0.090]  accuracy 0.910
+noisy   test    priority         10923     0  IoU 0.520 [0.371, 0.638]  gain +0.456 [+0.312, +0.593]  accuracy 0.933
+noisy   bolivia priority         10923     0  IoU 0.471 [0.289, 0.553]  gain +0.471 [+0.289, +0.553]  accuracy 0.907
+noisy   test    texture          10923     0  IoU 0.516 [0.368, 0.634]  gain +0.452 [+0.310, +0.589]  accuracy 0.931
+noisy   bolivia texture          10923     0  IoU 0.471 [0.289, 0.553]  gain +0.471 [+0.289, +0.553]  accuracy 0.907
+noisy   test    equal_16qam      10923     0  IoU 0.064 [0.008, 0.128]  gain +0.000 [+0.000, +0.000]  accuracy 0.882
+noisy   bolivia equal_16qam      10923     0  IoU 0.000 [0.000, 0.000]  gain +0.000 [+0.000, +0.000]  accuracy 0.840
+noisy   test    jpeg             10923     0  IoU 0.025 [0.000, 0.075]  gain -0.039 [-0.114, +0.042]  accuracy 0.880
+noisy   bolivia jpeg             10923     0  IoU 0.000 [0.000, 0.000]  gain +0.000 [+0.000, +0.000]  accuracy 0.840
+noisy   test    priority_16qam   10923     4  IoU 0.286 [0.171, 0.400]  gain -0.089 [-0.182, -0.008]  accuracy 0.903
+noisy   bolivia priority_16qam   10923     4  IoU 0.298 [0.082, 0.406]  gain +0.020 [-0.131, +0.142]  accuracy 0.879
+noisy   test    equal            10923     4  IoU 0.547 [0.396, 0.661]  gain +0.172 [+0.086, +0.253]  accuracy 0.937
+noisy   bolivia equal            10923     4  IoU 0.544 [0.338, 0.651]  gain +0.266 [+0.103, +0.360]  accuracy 0.922
+noisy   test    random           10923     4  IoU 0.542 [0.389, 0.659]  gain +0.166 [+0.080, +0.248]  accuracy 0.936
+noisy   bolivia random           10923     4  IoU 0.536 [0.315, 0.655]  gain +0.258 [+0.084, +0.364]  accuracy 0.921
+noisy   test    priority         10923     8  IoU 0.569 [0.424, 0.682]  gain +0.046 [+0.033, +0.061]  accuracy 0.940
+noisy   bolivia priority         10923     8  IoU 0.571 [0.361, 0.690]  gain +0.079 [+0.022, +0.145]  accuracy 0.927
+noisy   test    texture          10923     8  IoU 0.569 [0.423, 0.680]  gain +0.046 [+0.031, +0.062]  accuracy 0.939
+noisy   bolivia texture          10923     8  IoU 0.572 [0.359, 0.692]  gain +0.080 [+0.021, +0.145]  accuracy 0.927
+noisy   test    equal_16qam      10923     8  IoU 0.524 [0.379, 0.636]  gain +0.000 [+0.000, +0.000]  accuracy 0.932
+noisy   bolivia equal_16qam      10923     8  IoU 0.492 [0.275, 0.598]  gain +0.000 [+0.000, +0.000]  accuracy 0.910
+noisy   test    jpeg             10923     8  IoU 0.385 [0.274, 0.496]  gain -0.138 [-0.258, -0.021]  accuracy 0.922
+noisy   bolivia jpeg             10923     8  IoU 0.102 [0.044, 0.248]  gain -0.390 [-0.528, -0.059]  accuracy 0.855
+noisy   test    priority_16qam   10923    12  IoU 0.563 [0.417, 0.674]  gain -0.004 [-0.014, +0.006]  accuracy 0.938
+noisy   bolivia priority_16qam   10923    12  IoU 0.542 [0.341, 0.648]  gain -0.027 [-0.049, -0.007]  accuracy 0.920
+noisy   test    equal            10923    12  IoU 0.587 [0.442, 0.696]  gain +0.020 [+0.009, +0.031]  accuracy 0.942
+noisy   bolivia equal            10923    12  IoU 0.593 [0.391, 0.709]  gain +0.024 [-0.008, +0.067]  accuracy 0.931
+noisy   test    random           10923    12  IoU 0.570 [0.419, 0.684]  gain +0.002 [-0.012, +0.014]  accuracy 0.940
+noisy   bolivia random           10923    12  IoU 0.573 [0.352, 0.693]  gain +0.003 [-0.026, +0.025]  accuracy 0.927
+noisy   test    priority         10923    16  IoU 0.617 [0.479, 0.723]  gain +0.014 [+0.007, +0.022]  accuracy 0.946
+noisy   bolivia priority         10923    16  IoU 0.624 [0.423, 0.745]  gain +0.015 [-0.003, +0.037]  accuracy 0.936
+noisy   test    texture          10923    16  IoU 0.617 [0.477, 0.722]  gain +0.013 [+0.005, +0.022]  accuracy 0.946
+noisy   bolivia texture          10923    16  IoU 0.624 [0.427, 0.745]  gain +0.015 [-0.009, +0.045]  accuracy 0.935
+noisy   test    equal_16qam      10923    16  IoU 0.604 [0.465, 0.709]  gain +0.000 [+0.000, +0.000]  accuracy 0.944
+noisy   bolivia equal_16qam      10923    16  IoU 0.609 [0.401, 0.733]  gain +0.000 [+0.000, +0.000]  accuracy 0.933
+noisy   test    jpeg             10923    16  IoU 0.433 [0.280, 0.565]  gain -0.170 [-0.265, -0.086]  accuracy 0.927
+noisy   bolivia jpeg             10923    16  IoU 0.160 [0.086, 0.306]  gain -0.450 [-0.575, -0.189]  accuracy 0.863
+noisy   test    priority_16qam   10923     0  IoU 0.020 [0.000, 0.058]  gain -0.043 [-0.103, +0.001]  accuracy 0.878
+noisy   bolivia priority_16qam   10923     0  IoU 0.000 [0.000, 0.000]  gain +0.000 [+0.000, +0.000]  accuracy 0.840
+noisy   test    equal            10923     0  IoU 0.520 [0.368, 0.638]  gain +0.456 [+0.313, +0.592]  accuracy 0.932
+noisy   bolivia equal            10923     0  IoU 0.473 [0.265, 0.572]  gain +0.473 [+0.265, +0.572]  accuracy 0.906
+noisy   test    random           10923     0  IoU 0.522 [0.372, 0.637]  gain +0.458 [+0.316, +0.591]  accuracy 0.932
+noisy   bolivia random           10923     0  IoU 0.496 [0.268, 0.618]  gain +0.496 [+0.268, +0.618]  accuracy 0.912
+noisy   test    priority         10923     4  IoU 0.544 [0.393, 0.660]  gain +0.169 [+0.081, +0.251]  accuracy 0.936
+noisy   bolivia priority         10923     4  IoU 0.535 [0.334, 0.636]  gain +0.257 [+0.106, +0.345]  accuracy 0.920
+noisy   test    texture          10923     4  IoU 0.544 [0.394, 0.660]  gain +0.169 [+0.082, +0.252]  accuracy 0.936
+noisy   bolivia texture          10923     4  IoU 0.534 [0.335, 0.636]  gain +0.256 [+0.107, +0.345]  accuracy 0.920
+noisy   test    equal_16qam      10923     4  IoU 0.375 [0.257, 0.474]  gain +0.000 [+0.000, +0.000]  accuracy 0.914
+noisy   bolivia equal_16qam      10923     4  IoU 0.278 [0.171, 0.336]  gain +0.000 [+0.000, +0.000]  accuracy 0.874
+noisy   test    jpeg             10923     4  IoU 0.252 [0.141, 0.372]  gain -0.123 [-0.247, +0.019]  accuracy 0.906
+noisy   bolivia jpeg             10923     4  IoU 0.052 [0.011, 0.157]  gain -0.225 [-0.295, -0.070]  accuracy 0.848
+noisy   test    priority_16qam   10923     8  IoU 0.511 [0.363, 0.631]  gain -0.012 [-0.026, +0.000]  accuracy 0.930
+noisy   bolivia priority_16qam   10923     8  IoU 0.463 [0.282, 0.550]  gain -0.029 [-0.058, +0.032]  accuracy 0.904
+noisy   test    equal            10923     8  IoU 0.566 [0.416, 0.680]  gain +0.043 [+0.027, +0.059]  accuracy 0.939
+noisy   bolivia equal            10923     8  IoU 0.574 [0.368, 0.691]  gain +0.082 [+0.022, +0.145]  accuracy 0.928
+noisy   test    random           10923     8  IoU 0.557 [0.407, 0.671]  gain +0.034 [+0.020, +0.049]  accuracy 0.938
+noisy   bolivia random           10923     8  IoU 0.556 [0.336, 0.673]  gain +0.064 [+0.005, +0.121]  accuracy 0.924
+noisy   test    priority         10923    12  IoU 0.591 [0.443, 0.702]  gain +0.024 [+0.012, +0.037]  accuracy 0.943
+noisy   bolivia priority         10923    12  IoU 0.600 [0.397, 0.711]  gain +0.031 [-0.001, +0.068]  accuracy 0.932
+noisy   test    texture          10923    12  IoU 0.592 [0.446, 0.703]  gain +0.025 [+0.012, +0.038]  accuracy 0.943
+noisy   bolivia texture          10923    12  IoU 0.598 [0.396, 0.711]  gain +0.029 [-0.001, +0.068]  accuracy 0.931
+noisy   test    equal_16qam      10923    12  IoU 0.567 [0.427, 0.675]  gain +0.000 [+0.000, +0.000]  accuracy 0.938
+noisy   bolivia equal_16qam      10923    12  IoU 0.570 [0.356, 0.678]  gain +0.000 [+0.000, +0.000]  accuracy 0.925
+noisy   test    jpeg             10923    12  IoU 0.480 [0.357, 0.580]  gain -0.087 [-0.158, -0.018]  accuracy 0.933
+noisy   bolivia jpeg             10923    12  IoU 0.117 [0.063, 0.228]  gain -0.453 [-0.571, -0.178]  accuracy 0.857
+noisy   test    priority_16qam   10923    16  IoU 0.596 [0.458, 0.702]  gain -0.008 [-0.017, +0.001]  accuracy 0.943
+noisy   bolivia priority_16qam   10923    16  IoU 0.602 [0.401, 0.714]  gain -0.008 [-0.030, +0.013]  accuracy 0.931
+noisy   test    equal            10923    16  IoU 0.604 [0.463, 0.709]  gain +0.000 [-0.004, +0.005]  accuracy 0.944
+noisy   bolivia equal            10923    16  IoU 0.608 [0.403, 0.730]  gain -0.001 [-0.013, +0.015]  accuracy 0.933
+noisy   test    random           10923    16  IoU 0.587 [0.443, 0.698]  gain -0.016 [-0.030, -0.006]  accuracy 0.942
+noisy   bolivia random           10923    16  IoU 0.578 [0.357, 0.702]  gain -0.031 [-0.072, -0.013]  accuracy 0.928
